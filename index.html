@@ -209,17 +209,13 @@ button.token-copy-btn.copied {
   50%      { transform: translateY(8px); }
 }
 
-/* THÊM: khung lỗi khởi tạo */
 .init-error {
   background: #7f1d1d33;
   border: 1px solid #ef4444;
   border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 12px;
-  font-size: 12px;
-  color: #fca5a5;
-  line-height: 1.5;
-  word-break: break-word;
+  padding: 14px; margin-bottom: 12px;
+  font-size: 12px; color: #fca5a5;
+  line-height: 1.5; word-break: break-word;
 }
 .init-error b { color: #ef4444; display: block; margin-bottom: 6px; }
 </style>
@@ -331,8 +327,8 @@ const SUPABASE_KEY = "sb_publishable_nOM2daoFveFokpwgAf2fRA_YC9LLqOy";
 const GROUP_LINK   = "https://t.me/+y8UH4zDXG0U3ZTk1";
 const SITE_DOMAIN  = "https://bfttf70.vercel.app";
 
-const L4M_API_KEY  = "6b2101979e80098c9904abf2";
-const L4M_API_URL  = "https://link4m.co/api-shorten/v2";
+// ===== LINK4M — GỌI QUA PROXY /api/shorten =====
+const L4M_PROXY_URL = "/api/shorten";
 
 // ===== STATE =====
 let currentAnswer   = 0;
@@ -342,7 +338,7 @@ let currentToken    = null;
 let expiresAt       = null;
 let timerInterval   = null;
 let l4mPassed       = false;
-let serverOk        = false;   // Supabase có hoạt động không
+let serverOk        = false;
 
 // ===== DOM =====
 const $ = id => document.getElementById(id);
@@ -370,16 +366,13 @@ const groupLink      = $("groupLink");
 const groupLink2     = $("groupLink2");
 
 // ============================================================
-// HELPER — hiển thị lỗi khởi tạo
+// HELPER
 // ============================================================
 function showInitError(msg) {
   initErrorBox.style.display = "block";
   initErrorBox.innerHTML = "<b>Lỗi kết nối máy chủ:</b>" + msg;
 }
 
-// ============================================================
-// KHỞI TẠO AN TOÀN — không bao giờ treo
-// ============================================================
 async function safeBoot() {
   statusLine.textContent = "Đang khởi tạo...";
 
@@ -394,7 +387,6 @@ async function safeBoot() {
     console.error("BOOT ERROR:", err);
     showInitError(err.message || String(err));
 
-    // Fallback: vẫn tạo site local để trang không treo
     const code = generateSiteCode();
     siteId   = "SITE-" + code.toUpperCase();
     siteLink = `${SITE_DOMAIN}/site-${code}`;
@@ -403,7 +395,6 @@ async function safeBoot() {
     linkValue.textContent = siteLink;
 
     statusLine.textContent = "Máy chủ lỗi — chạy chế độ offline";
-    // Vẫn cho qua gate để người dùng tiếp tục
     showStep(gateStep);
   }
 }
@@ -427,7 +418,6 @@ async function initFromServer() {
   siteId   = "SITE-" + code.toUpperCase();
   siteLink = `${SITE_DOMAIN}/site-${code}`;
 
-  // Hiển thị URL ngay lập tức — không chờ máy chủ
   siteUrlEl.textContent  = siteLink;
   siteIdEl.textContent   = siteId;
   linkValue.textContent  = siteLink;
@@ -437,7 +427,6 @@ async function initFromServer() {
     window.history.replaceState(null, "", newPath);
   }
 
-  // Thử ghi site vào Supabase
   try {
     const { error } = await db.from("sites").insert({
       site_id:    siteId,
@@ -449,7 +438,6 @@ async function initFromServer() {
 
     if (error) {
       console.warn("Insert site:", error.message);
-      // Không throw — chỉ cảnh báo vì có thể trùng
     } else {
       serverOk = true;
     }
@@ -457,7 +445,6 @@ async function initFromServer() {
     console.warn("Insert site exception:", e);
   }
 
-  // Kiểm tra token đã có chưa
   if (serverOk) {
     try {
       const { data: existing, error } = await db
@@ -490,7 +477,6 @@ async function initFromServer() {
     }
   }
 
-  // Không có token → kiểm tra gate Link4m
   checkLink4mGate();
 }
 
@@ -513,16 +499,24 @@ function checkLink4mGate() {
 }
 
 // ============================================================
-// 3. TẠO LINK4M QUA API
+// 3. TẠO LINK4M QUA PROXY (FIX CORS)
+//    Gọi /api/shorten — backend gọi Link4m thay frontend
 // ============================================================
 goL4MBtn.addEventListener("click", async () => {
   goL4MBtn.disabled = true;
   goL4MBtn.innerHTML = '<span class="btn-icon">[..]</span>Đang tạo link...';
   gateError.textContent = "";
+  gateError.style.color = "#ef4444";
 
   try {
-    const apiUrl = `${L4M_API_URL}?api=${L4M_API_KEY}&url=${encodeURIComponent(siteLink)}`;
-    const res = await fetch(apiUrl);
+    const proxyUrl = `${L4M_PROXY_URL}?url=${encodeURIComponent(siteLink)}`;
+    const res = await fetch(proxyUrl);
+
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`Proxy trả về ${res.status}: ${text}`);
+    }
+
     const json = await res.json();
 
     if (!json.status || !json.shortenedUrl) {
@@ -540,7 +534,7 @@ goL4MBtn.addEventListener("click", async () => {
     goL4MBtn.onclick = confirmL4mPassed;
 
   } catch (err) {
-    console.error("Link4m error:", err);
+    console.error("Link4m proxy error:", err);
     gateError.textContent = "Lỗi Link4m: " + err.message;
     gateError.style.color = "#ef4444";
     goL4MBtn.disabled = false;
