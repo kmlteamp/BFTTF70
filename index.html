@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xác Minh Người Dùng</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #e2e8f0;
+}
+
+.container { width: 100%; max-width: 480px; }
+
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+
+/* URL bar */
+.site-url {
+  background: #0f172a;
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #60a5fa;
+  text-align: center;
+  margin-bottom: 16px;
+  word-break: break-all;
+  font-weight: 700;
+}
+.site-url::before { content: "[LINK] "; color: #64748b; font-weight: 400; }
+
+h1 { text-align: center; font-size: 22px; margin-bottom: 10px; }
+h2 { text-align: center; font-size: 20px; margin-bottom: 16px; color: #f59e0b; }
+
+.subtitle { text-align: center; color: #94a3b8; margin-bottom: 22px; font-size: 14px; }
+
+.step { display: none; }
+.step.active { display: block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.math-box {
+  background: #0f172a;
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #60a5fa;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 14px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  color: #e2e8f0;
+  font-size: 16px;
+  margin-bottom: 12px;
+  outline: none;
+  transition: border .2s;
+}
+input[type="number"]:focus { border-color: #3b82f6; }
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  margin-bottom: 10px;
+  background: #3b82f6;
+  color: white;
+  font-family: inherit;
+}
+button:hover { background: #2563eb; transform: translateY(-1px); }
+button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+button.secondary { background: #475569; }
+button.secondary:hover { background: #334155; }
+button.danger { background: #ef4444; }
+button.danger:hover { background: #dc2626; }
+button.copy-btn { background: #0ea5e9; }
+button.copy-btn:hover { background: #0284c7; }
+button.token-copy-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  font-size: 16px;
+  padding: 16px;
+}
+button.token-copy-btn:hover { background: linear-gradient(135deg, #059669, #047857); }
+button.token-copy-btn.copied {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.btn-icon {
+  display: inline-block;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  margin-right: 8px;
+  padding: 2px 6px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 4px;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.error { color: #ef4444; text-align: center; font-size: 13px; margin-top: 8px; min-height: 18px; }
+
+.info-box {
+  background: #0f172a;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.info-box label { font-size: 12px; color: #94a3b8; display: block; margin-bottom: 6px; }
+.info-box .value {
+  font-family: 'Courier New', monospace;
+  font-size: 15px;
+  color: #e2e8f0;
+  word-break: break-all;
+}
+.info-box .value.token { color: #10b981; font-weight: 700; font-size: 16px; }
+.info-box .value.link  { color: #60a5fa; font-weight: 700; font-size: 14px; }
+
+/* ===== KHUNG COPY TOKEN ===== */
+.token-copy-box {
+  background: linear-gradient(135deg, #10b98122, #05966922);
+  border: 2px dashed #10b981;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.token-copy-box label {
+  font-size: 12px;
+  color: #94a3b8;
+  display: block;
+  margin-bottom: 8px;
+}
+.token-copy-box .token-text {
+  font-family: 'Courier New', monospace;
+  font-size: 17px;
+  font-weight: 700;
+  color: #10b981;
+  word-break: break-all;
+  padding: 10px;
+  background: #0f172a;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  user-select: all;
+  cursor: pointer;
+  transition: all .2s;
+}
+.token-copy-box .token-text:hover {
+  background: #1e293b;
+  color: #34d399;
+}
+
+.timer-box {
+  background: linear-gradient(135deg, #7c3aed22, #3b82f622);
+  border: 1px solid #7c3aed55;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.timer-box label { font-size: 12px; color: #94a3b8; }
+.timer {
+  font-size: 32px;
+  font-weight: 700;
+  color: #a78bfa;
+  font-family: 'Courier New', monospace;
+  margin: 6px 0;
+}
+.timer.warning { color: #f59e0b; animation: pulse 1s infinite; }
+.timer.danger  { color: #ef4444; animation: pulse .5s infinite; }
+@keyframes pulse { 50% { opacity: .5; } }
+.hint { font-size: 11px; color: #64748b; }
+
+.group-btn {
+  display: block;
+  text-align: center;
+  background: #10b981;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 10px;
+  transition: all .2s;
+}
+.group-btn:hover { background: #059669; transform: translateY(-1px); }
+
+.status-line {
+  text-align: center;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+  min-height: 16px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="card">
+
+    <!-- URL site do máy chủ tạo -->
+    <div class="site-url" id="siteUrl">Đang tạo link...</div>
+
+    <h1>Xác Minh Người Dùng</h1>
+
+    <p class="status-line" id="statusLine">Đang kết nối máy chủ...</p>
+
+    <!-- Bước 1: Xác minh toán -->
+    <div id="verifyStep" class="step">
+      <p class="subtitle">Giải câu hỏi sau để xác minh bạn là con người:</p>
+      <div class="math-box"><span id="mathQuestion">...</span></div>
+      <input type="number" id="mathAnswer" placeholder="Nhập kết quả..." autocomplete="off">
+      <button id="verifyBtn"><span class="btn-icon">[OK]</span>Xác Minh</button>
+      <p id="verifyError" class="error"></p>
+    </div>
+
+    <!-- Bước 2: Token -->
+    <div id="tokenStep" class="step">
+      <p class="subtitle">Xác minh thành công</p>
+
+      <div class="info-box">
+        <label>ID SITE:</label>
+        <div class="value" id="siteId">—</div>
+      </div>
+
+      <div class="info-box">
+        <label>LINK MÁY CHỦ CẤP:</label>
+        <div class="value link" id="linkValue">—</div>
+      </div>
+
+      <!-- ===== KHUNG COPY TOKEN ===== -->
+      <div class="token-copy-box">
+        <label>TOKEN CỦA BẠN (bấm để copy):</label>
+        <div class="token-text" id="tokenText" onclick="copyToken()">BANG_FREE_XXXXX</div>
+        <button id="copyTokenBtn" class="token-copy-btn" onclick="copyToken()">
+          <span class="btn-icon">[CP]</span>COPY TOKEN
+        </button>
+      </div>
+
+      <div class="timer-box">
+        <label>Thời gian còn lại:</label>
+        <div class="timer" id="timer">02:00</div>
+        <p class="hint">Hết giờ, bạn sẽ được đưa vào nhóm tạo lại link lấy token.</p>
+      </div>
+
+      <button id="refreshTokenBtn" class="secondary"><span class="btn-icon">[RE]</span>Tạo Token Mới</button>
+      <button id="logoutBtn" class="danger"><span class="btn-icon">[X]</span>Thoát / Rời Website</button>
+    </div>
+
+    <!-- Bước 3: Hết hạn -->
+    <div id="expiredStep" class="step">
+      <h2>Token Đã Hết Hạn</h2>
+      <p class="subtitle">Phiên làm việc đã kết thúc sau 2 phút không hoạt động.</p>
+      <p class="subtitle">Vui lòng vào nhóm để tạo lại link lấy token:</p>
+      <a href="#" id="groupLink" class="group-btn" target="_blank">
+        <span class="btn-icon">[GRP]</span>Vào Nhóm Tạo Lại Link
+      </a>
+      <button id="restartBtn" class="secondary"><span class="btn-icon">[>>]</span>Xác Minh Lại</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ============================================================
+// API MÁY CHỦ — SUPABASE
+// ============================================================
+const SUPABASE_URL = "https://yhgixlrcnnuayuftkmsl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_nOM2daoFveFokpwgAf2fRA_YC9LLqOy";
+const GROUP_LINK   = "https://t.me/your_group_link";       // 🔧 đổi link nhóm
+const SITE_DOMAIN  = "https://bfttf70.vercel.app";         // 🔧 website chính
+
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ===== STATE =====
+let currentAnswer    = 0;
+let siteId           = null;
+let siteLink         = null;
+let currentToken     = null;
+let timerInterval    = null;
+let remainingSeconds = 120;
+
+// ===== DOM =====
+const $ = id => document.getElementById(id);
+const siteUrlEl       = $("siteUrl");
+const statusLine      = $("statusLine");
+const verifyStep      = $("verifyStep");
+const tokenStep       = $("tokenStep");
+const expiredStep     = $("expiredStep");
+const mathQuestion    = $("mathQuestion");
+const mathAnswer      = $("mathAnswer");
+const verifyBtn       = $("verifyBtn");
+const verifyError     = $("verifyError");
+const siteIdEl        = $("siteId");
+const linkValue       = $("linkValue");
+const tokenText       = $("tokenText");
+const copyTokenBtn    = $("copyTokenBtn");
+const timerEl         = $("timer");
+const refreshTokenBtn = $("refreshTokenBtn");
+const logoutBtn       = $("logoutBtn");
+const restartBtn      = $("restartBtn");
+const groupLink       = $("groupLink");
+
+// ============================================================
+// 1. API: MÁY CHỦ TẠO LINK SITE
+//    → https://bfttf70.vercel.app/site-xxxx
+// ============================================================
+async function initSiteFromServer() {
+  statusLine.textContent = "Đang xin link từ máy chủ...";
+
+  const path  = window.location.pathname.replace(/^\/+|\/+$/g, "");
+  const match = path.match(/^site-([a-z0-9]+)$/i);
+
+  let code;
+  if (match) {
+    code = match[1].toLowerCase();
+  } else {
+    code = generateSiteCode();
+  }
+
+  siteId   = "SITE-" + code.toUpperCase();
+  siteLink = `${SITE_DOMAIN}/site-${code}`;
+
+  try {
+    const { error } = await db.from("sites").insert({
+      site_id:    siteId,
+      site_code:  code,
+      site_link:  siteLink,
+      created_at: new Date().toISOString(),
+      active:     true
+    }).select().single();
+
+    if (error && !String(error.message).includes("duplicate")) {
+      console.warn("Insert site warning:", error.message);
+    }
+  } catch (e) {
+    console.warn("Server warning:", e);
+  }
+
+  // Hiển thị link máy chủ cấp
+  siteUrlEl.textContent  = siteLink;
+  siteIdEl.textContent   = siteId;
+  linkValue.textContent  = siteLink;
+
+  // Đổi URL trình duyệt
+  const newPath = `/site-${code}`;
+  if (window.location.pathname !== newPath) {
+    window.history.replaceState(null, "", newPath);
+  }
+
+  statusLine.textContent = "Đã kết nối máy chủ";
+  verifyStep.classList.add("active");
+}
+
+function generateSiteCode() {
+  const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+  let s = "";
+  for (let i = 0; i < 6; i++) {
+    s += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return s;
+}
+
+// ============================================================
+// 2. CÂU HỎI TOÁN
+// ============================================================
+function generateMathQuestion() {
+  const a = Math.floor(Math.random() * 20) + 1;
+  const b = Math.floor(Math.random() * 20) + 1;
+  const ops = ["+", "-", "×"];
+  const op = ops[Math.floor(Math.random() * ops.length)];
+
+  let q, ans;
+  if (op === "+") { q = `${a} + ${b}`; ans = a + b; }
+  else if (op === "-") {
+    const x = Math.max(a, b), y = Math.min(a, b);
+    q = `${x} - ${y}`; ans = x - y;
+  } else {
+    const x = Math.floor(Math.random() * 10) + 1;
+    const y = Math.floor(Math.random() * 10) + 1;
+    q = `${x} × ${y}`; ans = x * y;
+  }
+  currentAnswer = ans;
+  mathQuestion.textContent = q + " = ?";
+}
+
+// ============================================================
+// 3. API: XÁC MINH
+// ============================================================
+verifyBtn.addEventListener("click", async () => {
+  const userAns = parseInt(mathAnswer.value, 10);
+  if (isNaN(userAns)) {
+    verifyError.textContent = "Vui lòng nhập số!";
+    return;
+  }
+  if (userAns !== currentAnswer) {
+    verifyError.textContent = "Sai kết quả. Thử lại!";
+    mathAnswer.value = "";
+    generateMathQuestion();
+    return;
+  }
+
+  verifyError.textContent = "";
+  verifyBtn.disabled = true;
+  verifyBtn.innerHTML = '<span class="btn-icon">[..]</span>Đang xác minh...';
+
+  try {
+    const { error: vErr } = await db.from("verifications").insert({
+      site_id: siteId,
+      verified_at: new Date().toISOString()
+    });
+    if (vErr) throw vErr;
+
+    await createToken();
+
+    verifyStep.classList.remove("active");
+    tokenStep.classList.add("active");
+    startTimer();
+  } catch (err) {
+    console.error(err);
+    verifyError.textContent = "Lỗi máy chủ: " + err.message;
+    verifyBtn.disabled = false;
+    verifyBtn.innerHTML = '<span class="btn-icon">[OK]</span>Xác Minh';
+  }
+});
+
+// ============================================================
+// 4. API: MÁY CHỦ TẠO TOKEN  →  BANG_FREE_XXXXX
+// ============================================================
+async function createToken() {
+  tokenText.textContent = "Đang tạo...";
+
+  const token = "BANG_FREE_" +
+    Math.random().toString(36).substring(2, 8).toUpperCase() + "_" +
+    Date.now().toString(36).toUpperCase().slice(-5);
+
+  const { data, error } = await db.from("tokens").insert({
+    site_id:    siteId,
+    site_link:  siteLink,
+    token:      token,
+    created_at: new Date().toISOString(),
+    expires_at: new Date(Date.now() + 120000).toISOString(),
+    active:     true
+  }).select().single();
+
+  if (error) {
+    console.error("Token error:", error);
+    tokenText.textContent = "Lỗi tạo token";
+    throw error;
+  }
+
+  currentToken = token;
+  tokenText.textContent = token;
+  return data;
+}
+
+// ============================================================
+// 5. COPY TOKEN (bấm khung hoặc nút đều copy)
+// ============================================================
+async function copyToken() {
+  if (!currentToken) {
+    alert("Chưa có token để copy!");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(currentToken);
+  } catch {
+    // Fallback cho trình duyệt cũ
+    const ta = document.createElement("textarea");
+    ta.value = currentToken;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+
+  // Hiệu ứng đã copy
+  const original = copyTokenBtn.innerHTML;
+  copyTokenBtn.classList.add("copied");
+  copyTokenBtn.innerHTML = '<span class="btn-icon">[OK]</span>ĐÃ COPY TOKEN';
+  setTimeout(() => {
+    copyTokenBtn.classList.remove("copied");
+    copyTokenBtn.innerHTML = original;
+  }, 1800);
+}
+window.copyToken = copyToken;
+
+// ============================================================
+// 6. API: TẠO TOKEN MỚI
+// ============================================================
+refreshTokenBtn.addEventListener("click", async () => {
+  refreshTokenBtn.disabled = true;
+  refreshTokenBtn.innerHTML = '<span class="btn-icon">[..]</span>Đang tạo...';
+  try {
+    if (currentToken) {
+      await db.from("tokens").update({ active: false })
+        .eq("site_id", siteId).eq("token", currentToken);
+    }
+    await createToken();
+    remainingSeconds = 120;
+    updateTimerDisplay();
+  } catch (err) {
+    alert("Không thể tạo token mới: " + err.message);
+  } finally {
+    refreshTokenBtn.disabled = false;
+    refreshTokenBtn.innerHTML = '<span class="btn-icon">[RE]</span>Tạo Token Mới';
+  }
+});
+
+// ============================================================
+// 7. TIMER 2 PHÚT
+// ============================================================
+function startTimer() {
+  remainingSeconds = 120;
+  updateTimerDisplay();
+  clearInterval(timerInterval);
+
+  timerInterval = setInterval(() => {
+    remainingSeconds--;
+    updateTimerDisplay();
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      handleExpired("timeout");
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+  const s = String(remainingSeconds % 60).padStart(2, "0");
+  timerEl.textContent = `${m}:${s}`;
+
+  timerEl.classList.remove("warning", "danger");
+  if (remainingSeconds <= 30) timerEl.classList.add("danger");
+  else if (remainingSeconds <= 60) timerEl.classList.add("warning");
+}
+
+function resetTimer() {
+  remainingSeconds = 120;
+  updateTimerDisplay();
+}
+
+document.addEventListener("click", () => {
+  if (tokenStep.classList.contains("active")) resetTimer();
+});
+document.addEventListener("keydown", () => {
+  if (tokenStep.classList.contains("active")) resetTimer();
+});
+
+// ============================================================
+// 8. API: HẾT HẠN / THOÁT
+// ============================================================
+async function handleExpired(reason) {
+  try {
+    if (currentToken) {
+      await db.from("tokens").update({ active: false })
+        .eq("site_id", siteId).eq("token", currentToken);
+    }
+    await db.from("expired_sessions").insert({
+      site_id:    siteId,
+      site_url:   siteLink,
+      expired_at: new Date().toISOString(),
+      reason:     reason,
+      notify_group: true
+    });
+  } catch (err) {
+    console.error("Expire log error:", err);
+  }
+
+  tokenStep.classList.remove("active");
+  expiredStep.classList.add("active");
+}
+
+logoutBtn.addEventListener("click", async () => {
+  clearInterval(timerInterval);
+  await handleExpired("user_logout");
+});
+
+restartBtn.addEventListener("click", () => {
+  clearInterval(timerInterval);
+  expiredStep.classList.remove("active");
+  verifyStep.classList.add("active");
+  verifyBtn.disabled = false;
+  verifyBtn.innerHTML = '<span class="btn-icon">[OK]</span>Xác Minh';
+  mathAnswer.value = "";
+  generateMathQuestion();
+});
+
+// ============================================================
+// BOOT
+// ============================================================
+groupLink.href = GROUP_LINK;
+initSiteFromServer();
+generateMathQuestion();
+</script>
+</body>
+</html>
