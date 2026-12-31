@@ -182,29 +182,16 @@ button.token-copy-btn.copied {
   background: linear-gradient(135deg, #f59e0b22, #d9770622);
   border: 2px solid #f59e0b;
   border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 16px;
-  text-align: center;
+  padding: 18px; margin-bottom: 16px; text-align: center;
 }
-.l4m-box h3 {
-  font-size: 16px;
-  color: #f59e0b;
-  margin-bottom: 10px;
-}
-.l4m-box p {
-  font-size: 13px;
-  color: #cbd5e1;
-  margin-bottom: 14px;
-  line-height: 1.5;
-}
+.l4m-box h3 { font-size: 16px; color: #f59e0b; margin-bottom: 10px; }
+.l4m-box p { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.5; }
 
 .tg-warning {
   background: linear-gradient(135deg, #ef444433, #dc262633);
   border: 2px solid #ef4444;
   border-radius: 12px;
-  padding: 24px 18px;
-  margin-bottom: 16px;
-  text-align: center;
+  padding: 24px 18px; margin-bottom: 16px; text-align: center;
   animation: tgPulse 2s infinite;
 }
 @keyframes tgPulse {
@@ -212,27 +199,29 @@ button.token-copy-btn.copied {
   50%      { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
 }
 .tg-warning .big-text {
-  font-size: 20px;
-  font-weight: 800;
-  color: #ef4444;
-  margin-bottom: 12px;
-  line-height: 1.4;
-  letter-spacing: 0.5px;
+  font-size: 20px; font-weight: 800; color: #ef4444;
+  margin-bottom: 12px; line-height: 1.4; letter-spacing: 0.5px;
 }
-.tg-warning .sub-text {
-  font-size: 13px;
-  color: #cbd5e1;
-  margin-bottom: 16px;
-}
-.tg-warning .arrow {
-  font-size: 28px;
-  color: #ef4444;
-  animation: bounce 1s infinite;
-}
+.tg-warning .sub-text { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
+.tg-warning .arrow { font-size: 28px; color: #ef4444; animation: bounce 1s infinite; }
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(8px); }
 }
+
+/* THÊM: khung lỗi khởi tạo */
+.init-error {
+  background: #7f1d1d33;
+  border: 1px solid #ef4444;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #fca5a5;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.init-error b { color: #ef4444; display: block; margin-bottom: 6px; }
 </style>
 </head>
 
@@ -245,6 +234,8 @@ button.token-copy-btn.copied {
     <h1>Xác Minh Người Dùng</h1>
 
     <p class="status-line" id="statusLine">Đang kết nối máy chủ...</p>
+
+    <div id="initErrorBox" class="init-error" style="display:none;"></div>
 
     <!-- Bước 0: Link4m Gate -->
     <div id="gateStep" class="step">
@@ -311,7 +302,7 @@ button.token-copy-btn.copied {
       </a>
     </div>
 
-    <!-- Bước 4: Bị chặn (không vượt Link4m) -->
+    <!-- Bước 4: Bị chặn -->
     <div id="blockedStep" class="step">
       <div class="tg-warning">
         <div class="big-text">
@@ -342,10 +333,6 @@ const SITE_DOMAIN  = "https://bfttf70.vercel.app";
 
 const L4M_API_KEY  = "6b2101979e80098c9904abf2";
 const L4M_API_URL  = "https://link4m.co/api-shorten/v2";
-const L4M_TARGET   = "https://link4m.co/your-link";
-
-const { createClient } = supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ===== STATE =====
 let currentAnswer   = 0;
@@ -355,11 +342,13 @@ let currentToken    = null;
 let expiresAt       = null;
 let timerInterval   = null;
 let l4mPassed       = false;
+let serverOk        = false;   // Supabase có hoạt động không
 
 // ===== DOM =====
 const $ = id => document.getElementById(id);
 const siteUrlEl      = $("siteUrl");
 const statusLine     = $("statusLine");
+const initErrorBox   = $("initErrorBox");
 const gateStep       = $("gateStep");
 const verifyStep     = $("verifyStep");
 const tokenStep      = $("tokenStep");
@@ -381,6 +370,45 @@ const groupLink      = $("groupLink");
 const groupLink2     = $("groupLink2");
 
 // ============================================================
+// HELPER — hiển thị lỗi khởi tạo
+// ============================================================
+function showInitError(msg) {
+  initErrorBox.style.display = "block";
+  initErrorBox.innerHTML = "<b>Lỗi kết nối máy chủ:</b>" + msg;
+}
+
+// ============================================================
+// KHỞI TẠO AN TOÀN — không bao giờ treo
+// ============================================================
+async function safeBoot() {
+  statusLine.textContent = "Đang khởi tạo...";
+
+  try {
+    await Promise.race([
+      initFromServer(),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Timeout kết nối máy chủ (10s)")), 10000)
+      )
+    ]);
+  } catch (err) {
+    console.error("BOOT ERROR:", err);
+    showInitError(err.message || String(err));
+
+    // Fallback: vẫn tạo site local để trang không treo
+    const code = generateSiteCode();
+    siteId   = "SITE-" + code.toUpperCase();
+    siteLink = `${SITE_DOMAIN}/site-${code}`;
+    siteUrlEl.textContent = siteLink;
+    siteIdEl.textContent  = siteId;
+    linkValue.textContent = siteLink;
+
+    statusLine.textContent = "Máy chủ lỗi — chạy chế độ offline";
+    // Vẫn cho qua gate để người dùng tiếp tục
+    showStep(gateStep);
+  }
+}
+
+// ============================================================
 // 1. KHỞI TẠO SITE + TOKEN TỪ MÁY CHỦ
 // ============================================================
 async function initFromServer() {
@@ -399,16 +427,7 @@ async function initFromServer() {
   siteId   = "SITE-" + code.toUpperCase();
   siteLink = `${SITE_DOMAIN}/site-${code}`;
 
-  try {
-    await db.from("sites").insert({
-      site_id:    siteId,
-      site_code:  code,
-      site_link:  siteLink,
-      created_at: new Date().toISOString(),
-      active:     true
-    });
-  } catch (_) {}
-
+  // Hiển thị URL ngay lập tức — không chờ máy chủ
   siteUrlEl.textContent  = siteLink;
   siteIdEl.textContent   = siteId;
   linkValue.textContent  = siteLink;
@@ -418,40 +437,67 @@ async function initFromServer() {
     window.history.replaceState(null, "", newPath);
   }
 
-  // Kiểm tra token đã có chưa
-  const { data: existing } = await db
-    .from("tokens")
-    .select("*")
-    .eq("site_id", siteId)
-    .eq("active", true)
-    .order("created_at", { ascending: false })
-    .limit(1);
+  // Thử ghi site vào Supabase
+  try {
+    const { error } = await db.from("sites").insert({
+      site_id:    siteId,
+      site_code:  code,
+      site_link:  siteLink,
+      created_at: new Date().toISOString(),
+      active:     true
+    });
 
-  if (existing && existing.length > 0) {
-    const row = existing[0];
-    const exp = new Date(row.expires_at).getTime();
-    const now = Date.now();
-
-    if (exp > now) {
-      currentToken = row.token;
-      expiresAt    = exp;
-      tokenText.textContent = row.token;
-      statusLine.textContent = "Đã khôi phục phiên";
-      showStep(tokenStep);
-      startServerCountdown();
-      return;
+    if (error) {
+      console.warn("Insert site:", error.message);
+      // Không throw — chỉ cảnh báo vì có thể trùng
     } else {
-      await db.from("tokens").update({ active: false }).eq("id", row.id);
+      serverOk = true;
+    }
+  } catch (e) {
+    console.warn("Insert site exception:", e);
+  }
+
+  // Kiểm tra token đã có chưa
+  if (serverOk) {
+    try {
+      const { data: existing, error } = await db
+        .from("tokens")
+        .select("*")
+        .eq("site_id", siteId)
+        .eq("active", true)
+        .order("created_at", { ascending: false })
+        .limit(1);
+
+      if (!error && existing && existing.length > 0) {
+        const row = existing[0];
+        const exp = new Date(row.expires_at).getTime();
+        const now = Date.now();
+
+        if (exp > now) {
+          currentToken = row.token;
+          expiresAt    = exp;
+          tokenText.textContent = row.token;
+          statusLine.textContent = "Đã khôi phục phiên";
+          showStep(tokenStep);
+          startServerCountdown();
+          return;
+        } else {
+          await db.from("tokens").update({ active: false }).eq("id", row.id);
+        }
+      }
+    } catch (e) {
+      console.warn("Check token exception:", e);
     }
   }
 
-  await checkLink4mGate();
+  // Không có token → kiểm tra gate Link4m
+  checkLink4mGate();
 }
 
 // ============================================================
 // 2. KIỂM TRA GATE LINK4M
 // ============================================================
-async function checkLink4mGate() {
+function checkLink4mGate() {
   const passed = localStorage.getItem("l4m_passed_" + siteId);
 
   if (passed === "1") {
@@ -659,7 +705,7 @@ async function copyToken() {
 window.copyToken = copyToken;
 
 // ============================================================
-// 9. ĐẾM NGƯỢC (MÁY CHỦ QUẢN LÝ)
+// 9. ĐẾM NGƯỢC
 // ============================================================
 function startServerCountdown() {
   clearInterval(timerInterval);
@@ -755,12 +801,21 @@ function showBlocked() {
 }
 
 // ============================================================
+// HÀM SINH CODE
+// ============================================================
+function generateSiteCode() {
+  const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+  let s = "";
+  for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+
+// ============================================================
 // BOOT
 // ============================================================
 groupLink.href  = GROUP_LINK;
 groupLink2.href = GROUP_LINK;
-initFromServer();
-generateMathQuestion();
+safeBoot();
 </script>
 </body>
 </html>
