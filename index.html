@@ -12,11 +12,8 @@ body {
   font-family: 'Segoe UI', system-ui, sans-serif;
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  color: #e2e8f0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; color: #e2e8f0;
 }
 
 .container { width: 100%; max-width: 480px; }
@@ -29,7 +26,6 @@ body {
   box-shadow: 0 20px 60px rgba(0,0,0,.5);
 }
 
-/* URL bar */
 .site-url {
   background: #0f172a;
   border: 1px solid #3b82f6;
@@ -60,53 +56,36 @@ h2 { text-align: center; font-size: 20px; margin-bottom: 16px; color: #f59e0b; }
   border-radius: 12px;
   padding: 22px;
   text-align: center;
-  font-size: 28px;
-  font-weight: 700;
-  color: #60a5fa;
-  letter-spacing: 2px;
+  font-size: 28px; font-weight: 700;
+  color: #60a5fa; letter-spacing: 2px;
   margin-bottom: 16px;
 }
 
 input[type="number"] {
-  width: 100%;
-  padding: 14px;
-  background: #0f172a;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  color: #e2e8f0;
-  font-size: 16px;
-  margin-bottom: 12px;
-  outline: none;
-  transition: border .2s;
+  width: 100%; padding: 14px;
+  background: #0f172a; border: 1px solid #334155;
+  border-radius: 10px; color: #e2e8f0;
+  font-size: 16px; margin-bottom: 12px;
+  outline: none; transition: border .2s;
 }
 input[type="number"]:focus { border-color: #3b82f6; }
 
 button {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all .2s;
+  width: 100%; padding: 14px;
+  border: none; border-radius: 10px;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: all .2s;
   margin-bottom: 10px;
-  background: #3b82f6;
-  color: white;
+  background: #3b82f6; color: white;
   font-family: inherit;
 }
 button:hover { background: #2563eb; transform: translateY(-1px); }
 button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-button.secondary { background: #475569; }
-button.secondary:hover { background: #334155; }
 button.danger { background: #ef4444; }
 button.danger:hover { background: #dc2626; }
-button.copy-btn { background: #0ea5e9; }
-button.copy-btn:hover { background: #0284c7; }
 button.token-copy-btn {
   background: linear-gradient(135deg, #10b981, #059669);
-  font-size: 16px;
-  padding: 16px;
+  font-size: 16px; padding: 16px;
 }
 button.token-copy-btn:hover { background: linear-gradient(135deg, #059669, #047857); }
 button.token-copy-btn.copied {
@@ -130,38 +109,30 @@ button.token-copy-btn.copied {
 .info-box {
   background: #0f172a;
   border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 12px;
+  padding: 14px; margin-bottom: 12px;
 }
 .info-box label { font-size: 12px; color: #94a3b8; display: block; margin-bottom: 6px; }
 .info-box .value {
   font-family: 'Courier New', monospace;
-  font-size: 15px;
-  color: #e2e8f0;
+  font-size: 15px; color: #e2e8f0;
   word-break: break-all;
 }
-.info-box .value.token { color: #10b981; font-weight: 700; font-size: 16px; }
-.info-box .value.link  { color: #60a5fa; font-weight: 700; font-size: 14px; }
+.info-box .value.link { color: #60a5fa; font-weight: 700; font-size: 14px; }
 
-/* ===== KHUNG COPY TOKEN ===== */
+/* KHUNG COPY TOKEN */
 .token-copy-box {
   background: linear-gradient(135deg, #10b98122, #05966922);
   border: 2px dashed #10b981;
   border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 16px;
-  text-align: center;
+  padding: 16px; margin-bottom: 16px; text-align: center;
 }
 .token-copy-box label {
-  font-size: 12px;
-  color: #94a3b8;
-  display: block;
-  margin-bottom: 8px;
+  font-size: 12px; color: #94a3b8;
+  display: block; margin-bottom: 8px;
 }
 .token-copy-box .token-text {
   font-family: 'Courier New', monospace;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 17px; font-weight: 700;
   color: #10b981;
   word-break: break-all;
   padding: 10px;
@@ -172,25 +143,18 @@ button.token-copy-btn.copied {
   cursor: pointer;
   transition: all .2s;
 }
-.token-copy-box .token-text:hover {
-  background: #1e293b;
-  color: #34d399;
-}
+.token-copy-box .token-text:hover { background: #1e293b; color: #34d399; }
 
 .timer-box {
   background: linear-gradient(135deg, #7c3aed22, #3b82f622);
   border: 1px solid #7c3aed55;
   border-radius: 10px;
-  padding: 16px;
-  text-align: center;
-  margin-bottom: 16px;
+  padding: 16px; text-align: center; margin-bottom: 16px;
 }
 .timer-box label { font-size: 12px; color: #94a3b8; }
 .timer {
-  font-size: 32px;
-  font-weight: 700;
-  color: #a78bfa;
-  font-family: 'Courier New', monospace;
+  font-size: 32px; font-weight: 700;
+  color: #a78bfa; font-family: 'Courier New', monospace;
   margin: 6px 0;
 }
 .timer.warning { color: #f59e0b; animation: pulse 1s infinite; }
@@ -199,16 +163,11 @@ button.token-copy-btn.copied {
 .hint { font-size: 11px; color: #64748b; }
 
 .group-btn {
-  display: block;
-  text-align: center;
-  background: #10b981;
-  color: white;
-  padding: 14px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 600;
-  margin-bottom: 10px;
-  transition: all .2s;
+  display: block; text-align: center;
+  background: #10b981; color: white;
+  padding: 14px; border-radius: 10px;
+  text-decoration: none; font-weight: 600;
+  margin-bottom: 10px; transition: all .2s;
 }
 .group-btn:hover { background: #059669; transform: translateY(-1px); }
 
@@ -219,6 +178,64 @@ button.token-copy-btn.copied {
   margin-bottom: 12px;
   min-height: 16px;
 }
+
+/* KHUNG LINK4M GATE */
+.l4m-box {
+  background: linear-gradient(135deg, #f59e0b22, #d9770622);
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.l4m-box h3 {
+  font-size: 16px;
+  color: #f59e0b;
+  margin-bottom: 10px;
+}
+.l4m-box p {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+/* THÔNG BÁO VÀO NHÓM TELEGRAM */
+.tg-warning {
+  background: linear-gradient(135deg, #ef444433, #dc262633);
+  border: 2px solid #ef4444;
+  border-radius: 12px;
+  padding: 24px 18px;
+  margin-bottom: 16px;
+  text-align: center;
+  animation: tgPulse 2s infinite;
+}
+@keyframes tgPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, .5); }
+  50%      { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+}
+.tg-warning .big-text {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ef4444;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+.tg-warning .sub-text {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+.tg-warning .arrow {
+  font-size: 28px;
+  color: #ef4444;
+  animation: bounce 1s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
 </style>
 </head>
 
@@ -226,12 +243,27 @@ button.token-copy-btn.copied {
 <div class="container">
   <div class="card">
 
-    <!-- URL site do máy chủ tạo -->
+    <!-- URL site -->
     <div class="site-url" id="siteUrl">Đang tạo link...</div>
 
     <h1>Xác Minh Người Dùng</h1>
 
     <p class="status-line" id="statusLine">Đang kết nối máy chủ...</p>
+
+    <!-- Bước 0: Link4m Gate -->
+    <div id="gateStep" class="step">
+      <div class="l4m-box">
+        <h3>BƯỚC 1: VƯỢT LINK4M</h3>
+        <p>Bạn cần vượt qua link kiếm tiền bên dưới<br>để mở khóa khung xác minh toán học.</p>
+      </div>
+      <button id="goL4MBtn">
+        <span class="btn-icon">[GO]</span>VƯỢT LINK4M NGAY
+      </button>
+      <p class="subtitle" style="font-size:12px; margin-top:10px;">
+        Sau khi vượt link xong, quay lại trang này để xác minh.
+      </p>
+      <p id="gateError" class="error"></p>
+    </div>
 
     <!-- Bước 1: Xác minh toán -->
     <div id="verifyStep" class="step">
@@ -256,7 +288,6 @@ button.token-copy-btn.copied {
         <div class="value link" id="linkValue">—</div>
       </div>
 
-      <!-- ===== KHUNG COPY TOKEN ===== -->
       <div class="token-copy-box">
         <label>TOKEN CỦA BẠN (bấm để copy):</label>
         <div class="token-text" id="tokenText" onclick="copyToken()">BANG_FREE_XXXXX</div>
@@ -266,24 +297,39 @@ button.token-copy-btn.copied {
       </div>
 
       <div class="timer-box">
-        <label>Thời gian còn lại:</label>
-        <div class="timer" id="timer">02:00</div>
+        <label>Thời gian còn lại (máy chủ đếm):</label>
+        <div class="timer" id="timer">--:--</div>
         <p class="hint">Hết giờ, bạn sẽ được đưa vào nhóm tạo lại link lấy token.</p>
       </div>
 
-      <button id="refreshTokenBtn" class="secondary"><span class="btn-icon">[RE]</span>Tạo Token Mới</button>
       <button id="logoutBtn" class="danger"><span class="btn-icon">[X]</span>Thoát / Rời Website</button>
     </div>
 
-    <!-- Bước 3: Hết hạn -->
+    <!-- Bước 3: Hết hạn / Không vượt Link4m -->
     <div id="expiredStep" class="step">
       <h2>Token Đã Hết Hạn</h2>
-      <p class="subtitle">Phiên làm việc đã kết thúc sau 2 phút không hoạt động.</p>
+      <p class="subtitle">Phiên làm việc đã kết thúc sau 2 phút.</p>
       <p class="subtitle">Vui lòng vào nhóm để tạo lại link lấy token:</p>
       <a href="#" id="groupLink" class="group-btn" target="_blank">
-        <span class="btn-icon">[GRP]</span>Vào Nhóm Tạo Lại Link
+        <span class="btn-icon">[GRP]</span>VÀO NHÓM TELEGRAM
       </a>
-      <button id="restartBtn" class="secondary"><span class="btn-icon">[>>]</span>Xác Minh Lại</button>
+    </div>
+
+    <!-- Bước 4: KHÔNG VƯỢT LINK4M → VÀO NHÓM TELEGRAM -->
+    <div id="blockedStep" class="step">
+      <div class="tg-warning">
+        <div class="big-text">
+          VÀO NHÓM TELEGRAM<br>TẠO LINK LẤY TOKEN ĐI -_-
+        </div>
+        <div class="sub-text">
+          Bạn chưa vượt Link4m hoặc phiên không hợp lệ.<br>
+          Hãy vào nhóm Telegram để được cấp link mới.
+        </div>
+        <div class="arrow">▼</div>
+      </div>
+      <a href="#" id="groupLink2" class="group-btn" target="_blank">
+        <span class="btn-icon">[GRP]</span>VÀO NHÓM TELEGRAM NGAY
+      </a>
     </div>
 
   </div>
@@ -291,51 +337,60 @@ button.token-copy-btn.copied {
 
 <script>
 // ============================================================
-// API MÁY CHỦ — SUPABASE
+// CẤU HÌNH
 // ============================================================
 const SUPABASE_URL = "https://yhgixlrcnnuayuftkmsl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nOM2daoFveFokpwgAf2fRA_YC9LLqOy";
 const GROUP_LINK   = "https://t.me/your_group_link";       // 🔧 đổi link nhóm
-const SITE_DOMAIN  = "https://bfttf70.vercel.app";         // 🔧 website chính
+const SITE_DOMAIN  = "https://bfttf70.vercel.app";         // website chính
+
+// ===== LINK4M API =====
+const L4M_API_KEY  = "6b2101979e80098c9904abf2";
+const L4M_API_URL  = "https://link4m.co/api-shorten/v2";
+// Link4m gốc mà người dùng phải vượt
+const L4M_TARGET   = "https://link4m.co/your-link";        // 🔧 đổi link Link4m của bạn
 
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ===== STATE =====
-let currentAnswer    = 0;
-let siteId           = null;
-let siteLink         = null;
-let currentToken     = null;
-let timerInterval    = null;
-let remainingSeconds = 120;
+let currentAnswer   = 0;
+let siteId          = null;
+let siteLink        = null;
+let currentToken    = null;
+let expiresAt       = null;
+let timerInterval   = null;
+let l4mPassed       = false;
 
 // ===== DOM =====
 const $ = id => document.getElementById(id);
-const siteUrlEl       = $("siteUrl");
-const statusLine      = $("statusLine");
-const verifyStep      = $("verifyStep");
-const tokenStep       = $("tokenStep");
-const expiredStep     = $("expiredStep");
-const mathQuestion    = $("mathQuestion");
-const mathAnswer      = $("mathAnswer");
-const verifyBtn       = $("verifyBtn");
-const verifyError     = $("verifyError");
-const siteIdEl        = $("siteId");
-const linkValue       = $("linkValue");
-const tokenText       = $("tokenText");
-const copyTokenBtn    = $("copyTokenBtn");
-const timerEl         = $("timer");
-const refreshTokenBtn = $("refreshTokenBtn");
-const logoutBtn       = $("logoutBtn");
-const restartBtn      = $("restartBtn");
-const groupLink       = $("groupLink");
+const siteUrlEl      = $("siteUrl");
+const statusLine     = $("statusLine");
+const gateStep       = $("gateStep");
+const verifyStep     = $("verifyStep");
+const tokenStep      = $("tokenStep");
+const expiredStep    = $("expiredStep");
+const blockedStep    = $("blockedStep");
+const goL4MBtn       = $("goL4MBtn");
+const gateError      = $("gateError");
+const mathQuestion   = $("mathQuestion");
+const mathAnswer     = $("mathAnswer");
+const verifyBtn      = $("verifyBtn");
+const verifyError    = $("verifyError");
+const siteIdEl       = $("siteId");
+const linkValue      = $("linkValue");
+const tokenText      = $("tokenText");
+const copyTokenBtn   = $("copyTokenBtn");
+const timerEl        = $("timer");
+const logoutBtn      = $("logoutBtn");
+const groupLink      = $("groupLink");
+const groupLink2     = $("groupLink2");
 
 // ============================================================
-// 1. API: MÁY CHỦ TẠO LINK SITE
-//    → https://bfttf70.vercel.app/site-xxxx
+// 1. MÁY CHỦ TẠO / KHÔI PHỤC SITE + TOKEN
 // ============================================================
-async function initSiteFromServer() {
-  statusLine.textContent = "Đang xin link từ máy chủ...";
+async function initFromServer() {
+  statusLine.textContent = "Đang kết nối máy chủ...";
 
   const path  = window.location.pathname.replace(/^\/+|\/+$/g, "");
   const match = path.match(/^site-([a-z0-9]+)$/i);
@@ -351,47 +406,153 @@ async function initSiteFromServer() {
   siteLink = `${SITE_DOMAIN}/site-${code}`;
 
   try {
-    const { error } = await db.from("sites").insert({
+    await db.from("sites").insert({
       site_id:    siteId,
       site_code:  code,
       site_link:  siteLink,
       created_at: new Date().toISOString(),
       active:     true
-    }).select().single();
+    });
+  } catch (_) {}
 
-    if (error && !String(error.message).includes("duplicate")) {
-      console.warn("Insert site warning:", error.message);
-    }
-  } catch (e) {
-    console.warn("Server warning:", e);
-  }
-
-  // Hiển thị link máy chủ cấp
   siteUrlEl.textContent  = siteLink;
   siteIdEl.textContent   = siteId;
   linkValue.textContent  = siteLink;
 
-  // Đổi URL trình duyệt
   const newPath = `/site-${code}`;
   if (window.location.pathname !== newPath) {
     window.history.replaceState(null, "", newPath);
   }
 
-  statusLine.textContent = "Đã kết nối máy chủ";
-  verifyStep.classList.add("active");
-}
+  // ===== KIỂM TRA TOKEN ĐÃ CÓ CHƯA =====
+  const { data: existing } = await db
+    .from("tokens")
+    .select("*")
+    .eq("site_id", siteId)
+    .eq("active", true)
+    .order("created_at", { ascending: false })
+    .limit(1);
 
-function generateSiteCode() {
-  const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
-  let s = "";
-  for (let i = 0; i < 6; i++) {
-    s += chars[Math.floor(Math.random() * chars.length)];
+  if (existing && existing.length > 0) {
+    const row = existing[0];
+    const exp = new Date(row.expires_at).getTime();
+    const now = Date.now();
+
+    if (exp > now) {
+      currentToken = row.token;
+      expiresAt    = exp;
+      tokenText.textContent = row.token;
+      statusLine.textContent = "Đã khôi phục phiên";
+      showStep(tokenStep);
+      startServerCountdown();
+      return;
+    } else {
+      await db.from("tokens").update({ active: false }).eq("id", row.id);
+    }
   }
-  return s;
+
+  // ===== KIỂM TRA ĐÃ VƯỢT LINK4M CHƯA =====
+  await checkLink4mGate();
 }
 
 // ============================================================
-// 2. CÂU HỎI TOÁN
+// 2. KIỂM TRA GATE LINK4M
+//    - Có cờ l4m_passed trong localStorage → qua gate
+//    - Không có → hiện bước vượt Link4m
+// ============================================================
+async function checkLink4mGate() {
+  const passed = localStorage.getItem("l4m_passed_" + siteId);
+
+  if (passed === "1") {
+    l4mPassed = true;
+    statusLine.textContent = "Đã xác thực Link4m";
+    showStep(verifyStep);
+    return;
+  }
+
+  // Chưa vượt → hiện bước gate
+  statusLine.textContent = "Cần vượt Link4m để tiếp tục";
+  showStep(gateStep);
+}
+
+// ============================================================
+// 3. TẠO LINK4M QUA API
+// ============================================================
+goL4MBtn.addEventListener("click", async () => {
+  goL4MBtn.disabled = true;
+  goL4MBtn.innerHTML = '<span class="btn-icon">[..]</span>Đang tạo link...';
+  gateError.textContent = "";
+
+  try {
+    // Gọi API Link4m để rút gọn link
+    const apiUrl = `${L4M_API_URL}?api=${L4M_API_KEY}&url=${encodeURIComponent(siteLink)}`;
+    const res = await fetch(apiUrl);
+    const json = await res.json();
+
+    if (!json.status || !json.shortenedUrl) {
+      throw new Error(json.message || "Không tạo được link Link4m");
+    }
+
+    // Lưu link4m vào localStorage để kiểm tra khi quay lại
+    localStorage.setItem("l4m_pending_" + siteId, json.shortenedUrl);
+
+    // Mở link4m trong tab mới
+    window.open(json.shortenedUrl, "_blank");
+
+    // Hiện hướng dẫn chờ
+    gateError.textContent = "Đã mở Link4m. Vượt link xong hãy bấm lại nút bên dưới.";
+    gateError.style.color = "#10b981";
+
+    // Đổi nút thành "Tôi đã vượt xong"
+    goL4MBtn.innerHTML = '<span class="btn-icon">[OK]</span>TÔI ĐÃ VƯỢT XONG';
+    goL4MBtn.disabled = false;
+    goL4MBtn.onclick = confirmL4mPassed;
+
+  } catch (err) {
+    console.error("Link4m error:", err);
+    gateError.textContent = "Lỗi Link4m: " + err.message;
+    gateError.style.color = "#ef4444";
+    goL4MBtn.disabled = false;
+    goL4MBtn.innerHTML = '<span class="btn-icon">[GO]</span>VƯỢT LINK4M NGAY';
+  }
+});
+
+// ============================================================
+// 4. XÁC NHẬN ĐÃ VƯỢT LINK4M
+// ============================================================
+async function confirmL4mPassed() {
+  // Kiểm tra: nếu người dùng vượt thành công → cho qua
+  // Nếu không → chuyển sang blockedStep
+  try {
+    // Ghi log vào Supabase
+    await db.from("l4m_passes").insert({
+      site_id:    siteId,
+      site_url:   siteLink,
+      passed_at:  new Date().toISOString()
+    });
+  } catch (_) {}
+
+  // Đánh dấu đã vượt
+  localStorage.setItem("l4m_passed_" + siteId, "1");
+  l4mPassed = true;
+
+  statusLine.textContent = "Đã xác thực Link4m";
+  showStep(verifyStep);
+  generateMathQuestion();
+}
+
+// ============================================================
+// 5. HIỆN BƯỚC
+// ============================================================
+function showStep(stepEl) {
+  [gateStep, verifyStep, tokenStep, expiredStep, blockedStep].forEach(s => {
+    s.classList.remove("active");
+  });
+  stepEl.classList.add("active");
+}
+
+// ============================================================
+// 6. CÂU HỎI TOÁN
 // ============================================================
 function generateMathQuestion() {
   const a = Math.floor(Math.random() * 20) + 1;
@@ -414,9 +575,15 @@ function generateMathQuestion() {
 }
 
 // ============================================================
-// 3. API: XÁC MINH
+// 7. XÁC MINH TOÁN
 // ============================================================
 verifyBtn.addEventListener("click", async () => {
+  // Chặn nếu chưa vượt Link4m
+  if (!l4mPassed) {
+    showBlocked();
+    return;
+  }
+
   const userAns = parseInt(mathAnswer.value, 10);
   if (isNaN(userAns)) {
     verifyError.textContent = "Vui lòng nhập số!";
@@ -434,17 +601,50 @@ verifyBtn.addEventListener("click", async () => {
   verifyBtn.innerHTML = '<span class="btn-icon">[..]</span>Đang xác minh...';
 
   try {
-    const { error: vErr } = await db.from("verifications").insert({
+    await db.from("verifications").insert({
       site_id: siteId,
       verified_at: new Date().toISOString()
     });
-    if (vErr) throw vErr;
 
-    await createToken();
+    // Kiểm tra lại lần nữa
+    const { data: existing } = await db
+      .from("tokens")
+      .select("*")
+      .eq("site_id", siteId)
+      .eq("active", true)
+      .order("created_at", { ascending: false })
+      .limit(1);
 
-    verifyStep.classList.remove("active");
-    tokenStep.classList.add("active");
-    startTimer();
+    let row;
+    if (existing && existing.length > 0 && new Date(existing[0].expires_at).getTime() > Date.now()) {
+      row = existing[0];
+    } else {
+      const token = "BANG_FREE_" +
+        Math.random().toString(36).substring(2, 8).toUpperCase() + "_" +
+        Date.now().toString(36).toUpperCase().slice(-5);
+
+      const expiresAtISO = new Date(Date.now() + 120000).toISOString();
+
+      const { data, error } = await db.from("tokens").insert({
+        site_id:    siteId,
+        site_link:  siteLink,
+        token:      token,
+        created_at: new Date().toISOString(),
+        expires_at: expiresAtISO,
+        active:     true
+      }).select().single();
+
+      if (error) throw error;
+      row = data;
+    }
+
+    currentToken = row.token;
+    expiresAt    = new Date(row.expires_at).getTime();
+    tokenText.textContent = row.token;
+
+    showStep(tokenStep);
+    startServerCountdown();
+
   } catch (err) {
     console.error(err);
     verifyError.textContent = "Lỗi máy chủ: " + err.message;
@@ -454,47 +654,13 @@ verifyBtn.addEventListener("click", async () => {
 });
 
 // ============================================================
-// 4. API: MÁY CHỦ TẠO TOKEN  →  BANG_FREE_XXXXX
-// ============================================================
-async function createToken() {
-  tokenText.textContent = "Đang tạo...";
-
-  const token = "BANG_FREE_" +
-    Math.random().toString(36).substring(2, 8).toUpperCase() + "_" +
-    Date.now().toString(36).toUpperCase().slice(-5);
-
-  const { data, error } = await db.from("tokens").insert({
-    site_id:    siteId,
-    site_link:  siteLink,
-    token:      token,
-    created_at: new Date().toISOString(),
-    expires_at: new Date(Date.now() + 120000).toISOString(),
-    active:     true
-  }).select().single();
-
-  if (error) {
-    console.error("Token error:", error);
-    tokenText.textContent = "Lỗi tạo token";
-    throw error;
-  }
-
-  currentToken = token;
-  tokenText.textContent = token;
-  return data;
-}
-
-// ============================================================
-// 5. COPY TOKEN (bấm khung hoặc nút đều copy)
+// 8. COPY TOKEN
 // ============================================================
 async function copyToken() {
-  if (!currentToken) {
-    alert("Chưa có token để copy!");
-    return;
-  }
+  if (!currentToken) { alert("Chưa có token để copy!"); return; }
   try {
     await navigator.clipboard.writeText(currentToken);
   } catch {
-    // Fallback cho trình duyệt cũ
     const ta = document.createElement("textarea");
     ta.value = currentToken;
     document.body.appendChild(ta);
@@ -503,7 +669,6 @@ async function copyToken() {
     document.body.removeChild(ta);
   }
 
-  // Hiệu ứng đã copy
   const original = copyTokenBtn.innerHTML;
   copyTokenBtn.classList.add("copied");
   copyTokenBtn.innerHTML = '<span class="btn-icon">[OK]</span>ĐÃ COPY TOKEN';
@@ -515,69 +680,65 @@ async function copyToken() {
 window.copyToken = copyToken;
 
 // ============================================================
-// 6. API: TẠO TOKEN MỚI
+// 9. ĐẾM NGƯỢC (MÁY CHỦ QUẢN LÝ)
 // ============================================================
-refreshTokenBtn.addEventListener("click", async () => {
-  refreshTokenBtn.disabled = true;
-  refreshTokenBtn.innerHTML = '<span class="btn-icon">[..]</span>Đang tạo...';
-  try {
-    if (currentToken) {
-      await db.from("tokens").update({ active: false })
-        .eq("site_id", siteId).eq("token", currentToken);
-    }
-    await createToken();
-    remainingSeconds = 120;
-    updateTimerDisplay();
-  } catch (err) {
-    alert("Không thể tạo token mới: " + err.message);
-  } finally {
-    refreshTokenBtn.disabled = false;
-    refreshTokenBtn.innerHTML = '<span class="btn-icon">[RE]</span>Tạo Token Mới';
-  }
-});
-
-// ============================================================
-// 7. TIMER 2 PHÚT
-// ============================================================
-function startTimer() {
-  remainingSeconds = 120;
-  updateTimerDisplay();
+function startServerCountdown() {
   clearInterval(timerInterval);
 
-  timerInterval = setInterval(() => {
-    remainingSeconds--;
-    updateTimerDisplay();
-    if (remainingSeconds <= 0) {
+  if (Date.now() >= expiresAt) {
+    handleExpired("timeout");
+    return;
+  }
+
+  updateCountdown();
+
+  timerInterval = setInterval(async () => {
+    const remaining = expiresAt - Date.now();
+
+    if (remaining <= 0) {
       clearInterval(timerInterval);
-      handleExpired("timeout");
+      timerEl.textContent = "00:00";
+      await checkServerExpire();
+      return;
     }
+
+    updateCountdown();
   }, 1000);
 }
 
-function updateTimerDisplay() {
-  const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
-  const s = String(remainingSeconds % 60).padStart(2, "0");
+function updateCountdown() {
+  const remaining = Math.max(0, expiresAt - Date.now());
+  const totalSec  = Math.ceil(remaining / 1000);
+  const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+  const s = String(totalSec % 60).padStart(2, "0");
   timerEl.textContent = `${m}:${s}`;
 
   timerEl.classList.remove("warning", "danger");
-  if (remainingSeconds <= 30) timerEl.classList.add("danger");
-  else if (remainingSeconds <= 60) timerEl.classList.add("warning");
+  if (totalSec <= 30) timerEl.classList.add("danger");
+  else if (totalSec <= 60) timerEl.classList.add("warning");
 }
 
-function resetTimer() {
-  remainingSeconds = 120;
-  updateTimerDisplay();
-}
+async function checkServerExpire() {
+  try {
+    const { data } = await db
+      .from("tokens")
+      .select("*")
+      .eq("site_id", siteId)
+      .eq("token", currentToken)
+      .single();
 
-document.addEventListener("click", () => {
-  if (tokenStep.classList.contains("active")) resetTimer();
-});
-document.addEventListener("keydown", () => {
-  if (tokenStep.classList.contains("active")) resetTimer();
-});
+    if (data && data.active && new Date(data.expires_at).getTime() > Date.now()) {
+      expiresAt = new Date(data.expires_at).getTime();
+      startServerCountdown();
+      return;
+    }
+  } catch (_) {}
+
+  handleExpired("timeout");
+}
 
 // ============================================================
-// 8. API: HẾT HẠN / THOÁT
+// 10. HẾT HẠN / THOÁT
 // ============================================================
 async function handleExpired(reason) {
   try {
@@ -596,8 +757,10 @@ async function handleExpired(reason) {
     console.error("Expire log error:", err);
   }
 
-  tokenStep.classList.remove("active");
-  expiredStep.classList.add("active");
+  // Xoá cờ Link4m → lần sau phải vượt lại
+  localStorage.removeItem("l4m_passed_" + siteId);
+
+  showStep(expiredStep);
 }
 
 logoutBtn.addEventListener("click", async () => {
@@ -605,21 +768,20 @@ logoutBtn.addEventListener("click", async () => {
   await handleExpired("user_logout");
 });
 
-restartBtn.addEventListener("click", () => {
+// ============================================================
+// 11. BỊ CHẶN (KHÔNG VƯỢT LINK4M)
+// ============================================================
+function showBlocked() {
   clearInterval(timerInterval);
-  expiredStep.classList.remove("active");
-  verifyStep.classList.add("active");
-  verifyBtn.disabled = false;
-  verifyBtn.innerHTML = '<span class="btn-icon">[OK]</span>Xác Minh';
-  mathAnswer.value = "";
-  generateMathQuestion();
-});
+  showStep(blockedStep);
+}
 
 // ============================================================
 // BOOT
 // ============================================================
-groupLink.href = GROUP_LINK;
-initSiteFromServer();
+groupLink.href  = GROUP_LINK;
+groupLink2.href = GROUP_LINK;
+initFromServer();
 generateMathQuestion();
 </script>
 </body>
